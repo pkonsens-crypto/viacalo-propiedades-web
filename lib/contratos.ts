@@ -78,6 +78,6 @@ export function renderContratoMd(templateKey: string, vars: Record<string, strin
   const t = CONTRATO_TEMPLATES[templateKey];
   if (!t) throw new Error(`Template desconocido: ${templateKey}`);
   const today = new Date().toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
-  const allVars = { fecha_hoy: today, ...vars };
-  return t.template.replace(/\{\{(\w+)\}\}/g, (_, k) => allVars[k] ?? `[${k}]`);
+  const allVars: Record<string, string> = { fecha_hoy: today, ...vars };
+  return t.template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => allVars[k] ?? `[${k}]`);
 }

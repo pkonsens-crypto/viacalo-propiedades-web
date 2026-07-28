@@ -1,0 +1,27 @@
+{
+  "name": "viacalo-propiedades",
+  "displayName": "Vía Caló Propiedades",
+  "description": "Administrá Vía Caló (CRM, propietarios, contratos, cobros, reportes) hablando con Claude en tu Cowork.",
+  "version": "1.0.0",
+  "author": "Vía Caló Propiedades",
+  "mcps": {
+    "viacalo": {
+      "command": "node",
+      "args": ["${PLUGIN_DIR}/mcp/server.js"],
+      "env": {
+        "VIACALO_BASE_URL": "https://viacalo-propiedades-web.vercel.app",
+        "VIACALO_SECRET": "REEMPLAZAR_CON_SYNC_SECRET"
+      }
+    }
+  },
+  "skills": [
+    "brief-diario",
+    "ver-leads",
+    "nuevo-lead",
+    "generar-cobros",
+    "liquidar-propietarios",
+    "reportes-ejecutivos",
+    "enviar-magic-link",
+    "sincronizar-ml"
+  ]
+}

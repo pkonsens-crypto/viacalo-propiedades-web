@@ -1,0 +1,13 @@
+{
+  "name": "@viacalo/mcp",
+  "version": "1.0.0",
+  "description": "MCP server para que Caterina administre Vía Caló desde Claude Desktop / Cowork",
+  "type": "module",
+  "bin": {
+    "viacalo-mcp": "./server.js"
+  },
+  "main": "server.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}
