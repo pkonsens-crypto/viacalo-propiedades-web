@@ -47,9 +47,14 @@ async function handleSync(req: NextRequest) {
     failed = 0;
   const errors: { itemId: string; msg: string }[] = [];
 
+  const url = new URL(req.url);
+  const limit = parseInt(url.searchParams.get("limit") || "999", 10);
+  const offset = parseInt(url.searchParams.get("offset") || "0", 10);
+
   try {
     const { access_token, seller_id } = await refreshAccessToken();
-    const itemIds = await listSellerItemIds(access_token, seller_id);
+    const allItemIds = await listSellerItemIds(access_token, seller_id);
+    const itemIds = allItemIds.slice(offset, offset + limit);
 
     for (const itemId of itemIds) {
       try {
