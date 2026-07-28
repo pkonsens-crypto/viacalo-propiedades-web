@@ -132,8 +132,27 @@ export async function POST(req: Request) {
       ai_narrative: narrative,
     });
   } catch (e: any) {
-    console.error("No se pudo guardar lead:", e.message);
-    // No retornamos error, el cálculo ya está hecho
+    console.error("No se pudo guardar tasacion_lead:", e.message);
+  }
+
+  // 5. También crear/actualizar lead en CRM (para que Caterina lo vea en el kanban)
+  try {
+    const { upsertLeadFromInteraction } = await import("@/lib/crm");
+    await upsertLeadFromInteraction({
+      email: body.email,
+      phone: body.phone,
+      source: "tasacion_express",
+      operation: "sale",
+      budget_max_uf: appraisal.estimated_max_uf,
+      budget_min_uf: appraisal.estimated_min_uf,
+      preferred_communes: [body.commune],
+      preferred_types: [body.property_type],
+      min_bedrooms: body.bedrooms,
+      free_text_wants: `Tasación de ${body.address}, ${body.commune}. ${body.property_type}, ${body.total_area}m², ${body.bedrooms}D${body.bathrooms}B.`,
+      activity_body: `Tasación Express: rango UF ${appraisal.estimated_min_uf}-${appraisal.estimated_max_uf} basado en ${appraisal.comparables_count} comparables.`,
+    });
+  } catch (e: any) {
+    console.error("No se pudo crear lead CRM:", e.message);
   }
 
   return NextResponse.json({

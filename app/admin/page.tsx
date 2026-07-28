@@ -315,22 +315,39 @@ export default function AdminPage() {
           )}
         </section>
 
-        <section className="text-center mt-12 space-x-4">
-                    <Link href="/admin/orden-visita" className="text-sm text-[#dc2626] hover:text-[#0a0a0a] underline">
-            📋 Crear Orden de Visita →
-          </Link>
-          <Link
-            href="/propiedades"
-            className="text-sm text-[#dc2626] hover:text-[#0a0a0a] underline"
-          >
-            Ver propiedades publicadas →
-          </Link>
-          <Link
-            href="/tasacion-express"
-            className="text-sm text-[#dc2626] hover:text-[#0a0a0a] underline"
-          >
-            Probar Tasación Express →
-          </Link>
+        <section className="mt-12">
+          <h2 className="font-serif text-2xl text-[#0a0a0a] mb-4">Módulos</h2>
+          <div className="grid grid-cols-3 gap-3">
+            <Link href="/admin/crm" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">👥</div>
+              <div className="text-xs uppercase tracking-widest">CRM Leads</div>
+            </Link>
+            <Link href="/admin/orden-visita" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">📋</div>
+              <div className="text-xs uppercase tracking-widest">Orden de Visita</div>
+            </Link>
+            <Link href="/admin/propietarios" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">🏛️</div>
+              <div className="text-xs uppercase tracking-widest">Propietarios</div>
+            </Link>
+            <Link href="/admin/contratos" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">📝</div>
+              <div className="text-xs uppercase tracking-widest">Contratos</div>
+            </Link>
+            <Link href="/admin/cobros" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">💰</div>
+              <div className="text-xs uppercase tracking-widest">Cobros y Liquidaciones</div>
+            </Link>
+            <Link href="/admin/reportes" className="border border-[#0a0a0a] p-4 text-center hover:bg-[#0a0a0a] hover:text-white transition">
+              <div className="text-2xl mb-1">📊</div>
+              <div className="text-xs uppercase tracking-widest">Reportes</div>
+            </Link>
+          </div>
+          <div className="text-center mt-6 space-x-4 text-sm">
+            <Link href="/propiedades" className="text-[#dc2626] hover:text-[#0a0a0a] underline">Ver propiedades →</Link>
+            <Link href="/tasacion-express" className="text-[#dc2626] hover:text-[#0a0a0a] underline">Tasación Express →</Link>
+            <Link href="/portal-propietario" className="text-[#dc2626] hover:text-[#0a0a0a] underline">Portal Propietario →</Link>
+          </div>
         </section>
       </div>
     </main>

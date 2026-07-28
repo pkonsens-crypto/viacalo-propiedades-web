@@ -115,6 +115,23 @@ export async function POST(req: Request) {
     console.error("No se pudo guardar chat_lead:", e.message);
   }
 
+  // Auto-crear lead en CRM cuando el score es alto o hay handoff
+  if ((leadScore >= 50 || handoff) && (body.lead?.email || body.lead?.phone)) {
+    try {
+      const { upsertLeadFromInteraction } = await import("@/lib/crm");
+      await upsertLeadFromInteraction({
+        full_name: body.lead?.name,
+        email: body.lead?.email,
+        phone: body.lead?.phone,
+        source: "chat_calo",
+        free_text_wants: handoff || newMessages.slice(-4).map((m) => `${m.role}: ${m.content}`).join("\n"),
+        activity_body: `Conversación chat Caló. Score ${leadScore}. ${handoff ? "Solicitó handoff a Caterina." : ""}`,
+      });
+    } catch (e: any) {
+      console.error("No se pudo crear lead CRM desde chat:", e.message);
+    }
+  }
+
   // Si hay handoff, construir el WhatsApp URL pre-cargado
   let whatsapp_url: string | null = null;
   if (handoff) {
