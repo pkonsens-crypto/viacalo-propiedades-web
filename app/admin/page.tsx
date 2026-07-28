@@ -38,7 +38,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const stored = sessionStorage.getItem("sync_secret") || "";
+    const stored = localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
     if (stored) {
       setSecret(stored);
       setSaved(true);
@@ -53,6 +53,7 @@ export default function AdminPage() {
 
   function saveSecret() {
     sessionStorage.setItem("sync_secret", secret);
+    localStorage.setItem("sync_secret", secret);
     setSaved(true);
   }
 

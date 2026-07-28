@@ -3,12 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
+function getSecret(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
+}
+
 export default function ReportesPage() {
   const [secret, setSecret] = useState("");
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
-    const s = sessionStorage.getItem("sync_secret") || "";
+    const s = getSecret();
     setSecret(s);
     if (s) load(s);
   }, []);

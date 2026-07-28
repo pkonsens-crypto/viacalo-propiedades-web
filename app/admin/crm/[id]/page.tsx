@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
+function getSecret(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
+}
+
 export default function LeadDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [secret, setSecret] = useState("");
@@ -12,7 +17,7 @@ export default function LeadDetailPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const s = sessionStorage.getItem("sync_secret") || "";
+    const s = getSecret();
     setSecret(s);
     if (s) load(s);
   }, [id]);
@@ -52,7 +57,6 @@ export default function LeadDetailPage() {
       <div className="max-w-6xl mx-auto">
         <Link href="/admin/crm" className="text-sm text-gray-600 hover:text-[#dc2626]">← Volver al tablero</Link>
         <div className="grid grid-cols-3 gap-6 mt-4">
-          {/* Columna izquierda: Info + acciones */}
           <div className="col-span-1 space-y-4">
             <div className="bg-white border p-5 rounded">
               <h1 className="font-serif text-2xl text-[#0a0a0a]">{c.full_name}</h1>
@@ -61,23 +65,15 @@ export default function LeadDetailPage() {
                 {c.phone && <div>{c.phone}</div>}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {c.phone && (
-                  <a href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} target="_blank" className="text-xs bg-[#25D366] text-white px-3 py-1.5">
-                    WhatsApp
-                  </a>
-                )}
-                {c.email && (
-                  <a href={`mailto:${c.email}`} className="text-xs bg-[#0a0a0a] text-white px-3 py-1.5">Email</a>
-                )}
+                {c.phone && (<a href={`https://wa.me/${c.phone.replace(/\D/g, "")}`} target="_blank" className="text-xs bg-[#25D366] text-white px-3 py-1.5">WhatsApp</a>)}
+                {c.email && (<a href={`mailto:${c.email}`} className="text-xs bg-[#0a0a0a] text-white px-3 py-1.5">Email</a>)}
               </div>
             </div>
 
             <div className="bg-white border p-5 rounded">
               <div className="text-xs uppercase tracking-widest text-gray-500 mb-2">Etapa actual</div>
               <select value={data.lead.stage} onChange={(e) => move(e.target.value)} className="w-full border px-3 py-2">
-                {["nuevo", "contactado", "calificado", "visita_agendada", "oferta", "ganado", "perdido"].map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
+                {["nuevo", "contactado", "calificado", "visita_agendada", "oferta", "ganado", "perdido"].map((s) => (<option key={s} value={s}>{s}</option>))}
               </select>
             </div>
 
@@ -93,7 +89,6 @@ export default function LeadDetailPage() {
             </div>
           </div>
 
-          {/* Columna central: Actividad */}
           <div className="col-span-1 space-y-4">
             <div className="bg-white border p-5 rounded">
               <div className="text-xs uppercase tracking-widest text-gray-500 mb-3">Registrar nota</div>
@@ -115,7 +110,6 @@ export default function LeadDetailPage() {
             </div>
           </div>
 
-          {/* Columna derecha: Matches */}
           <div className="col-span-1">
             <div className="bg-white border p-5 rounded">
               <div className="text-xs uppercase tracking-widest text-gray-500 mb-3">Sugerencias de propiedades</div>

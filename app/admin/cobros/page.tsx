@@ -3,13 +3,18 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
+function getSecret(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
+}
+
 export default function CobrosPage() {
   const [secret, setSecret] = useState("");
   const [rows, setRows] = useState<any[]>([]);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    const s = sessionStorage.getItem("sync_secret") || "";
+    const s = getSecret();
     setSecret(s);
     if (s) load(s);
   }, []);

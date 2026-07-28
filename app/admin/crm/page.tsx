@@ -26,6 +26,11 @@ type Lead = {
   crm_contacts: { full_name: string; email: string | null; phone: string | null };
 };
 
+function getSecret(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
+}
+
 export default function CrmPage() {
   const [secret, setSecret] = useState("");
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -33,8 +38,7 @@ export default function CrmPage() {
   const [showNew, setShowNew] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const s = sessionStorage.getItem("sync_secret") || "";
+    const s = getSecret();
     setSecret(s);
     if (s) load(s);
   }, []);
@@ -70,21 +74,11 @@ export default function CrmPage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="font-serif text-4xl text-[#0a0a0a]">CRM Leads</h1>
-            <p className="text-sm text-gray-600">Tablero de prospectos — arrastralos entre etapas</p>
+            <p className="text-sm text-gray-600">Tablero de prospectos — moveles la etapa desde el selector</p>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={() => load(secret)}
-              className="border border-[#0a0a0a] px-4 py-2 text-xs tracking-widest uppercase"
-            >
-              ↻ Refrescar
-            </button>
-            <button
-              onClick={() => setShowNew(true)}
-              className="bg-[#dc2626] text-white px-4 py-2 text-xs tracking-widest uppercase"
-            >
-              + Nuevo lead
-            </button>
+            <button onClick={() => load(secret)} className="border border-[#0a0a0a] px-4 py-2 text-xs tracking-widest uppercase">↻ Refrescar</button>
+            <button onClick={() => setShowNew(true)} className="bg-[#dc2626] text-white px-4 py-2 text-xs tracking-widest uppercase">+ Nuevo lead</button>
           </div>
         </div>
 
@@ -96,9 +90,7 @@ export default function CrmPage() {
             return (
               <div key={s.key} className="bg-white border border-gray-200 rounded p-3 min-h-[400px]">
                 <div className="flex items-center justify-between mb-3 pb-2 border-b" style={{ borderColor: s.color }}>
-                  <div className="text-xs font-bold uppercase tracking-wide" style={{ color: s.color }}>
-                    {s.label}
-                  </div>
+                  <div className="text-xs font-bold uppercase tracking-wide" style={{ color: s.color }}>{s.label}</div>
                   <div className="text-xs text-gray-500">{stageLeads.length}</div>
                 </div>
                 <div className="space-y-2">
@@ -120,25 +112,15 @@ export default function CrmPage() {
 function LeadCard({ lead, onMove, stages }: { lead: Lead; onMove: (id: string, stage: string) => void; stages: any[] }) {
   const name = lead.crm_contacts?.full_name || "Sin nombre";
   return (
-    <Link
-      href={`/admin/crm/${lead.id}`}
-      className="block bg-white border border-gray-200 rounded p-3 hover:border-[#dc2626] transition"
-    >
+    <Link href={`/admin/crm/${lead.id}`} className="block bg-white border border-gray-200 rounded p-3 hover:border-[#dc2626] transition">
       <div className="text-sm font-medium text-[#0a0a0a] truncate">{name}</div>
       {lead.operation && <div className="text-xs text-gray-500 mt-1">{lead.operation === "sale" ? "Venta" : "Arriendo"}{lead.budget_max_uf ? ` · hasta UF ${lead.budget_max_uf}` : ""}</div>}
       {lead.preferred_communes?.length ? (
         <div className="text-xs text-gray-500 mt-0.5 truncate">{lead.preferred_communes.slice(0, 2).join(", ")}</div>
       ) : null}
       {lead.source && <div className="text-[10px] text-gray-400 mt-1 uppercase tracking-wider">{lead.source}</div>}
-      <select
-        onClick={(e) => e.preventDefault()}
-        onChange={(e) => onMove(lead.id, e.target.value)}
-        value={lead.stage}
-        className="text-xs mt-2 border border-gray-200 rounded px-1 py-0.5 w-full"
-      >
-        {stages.map((s) => (
-          <option key={s.key} value={s.key}>{s.label}</option>
-        ))}
+      <select onClick={(e) => e.preventDefault()} onChange={(e) => onMove(lead.id, e.target.value)} value={lead.stage} className="text-xs mt-2 border border-gray-200 rounded px-1 py-0.5 w-full">
+        {stages.map((s) => (<option key={s.key} value={s.key}>{s.label}</option>))}
       </select>
     </Link>
   );
@@ -150,11 +132,7 @@ function NewLeadModal({ secret, onClose }: { secret: string; onClose: () => void
 
   async function save() {
     setSaving(true);
-    await fetch("/api/crm/leads", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    await fetch("/api/crm/leads", { method: "POST", headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" }, body: JSON.stringify(form) });
     setSaving(false);
     onClose();
   }

@@ -4,13 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CONTRATO_TEMPLATES } from "@/lib/contratos";
 
+function getSecret(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem("sync_secret") || sessionStorage.getItem("sync_secret") || "";
+}
+
 export default function ContratosPage() {
   const [secret, setSecret] = useState("");
   const [rows, setRows] = useState<any[]>([]);
   const [showNew, setShowNew] = useState(false);
 
   useEffect(() => {
-    const s = sessionStorage.getItem("sync_secret") || "";
+    const s = getSecret();
     setSecret(s);
     if (s) load(s);
   }, []);
